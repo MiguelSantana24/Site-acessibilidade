@@ -1,0 +1,611 @@
+
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para a Terceira Idade</title>
+  <style>
+    /* ==========================================================
+       VARIÁVEIS DE CORES E CONFIGURAÇÕES GERAIS (TEMA CLARO/VERDE)
+       ========================================================== */
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --brand-primary: #166534; /* Verde escuro com elevado contraste */
+      --brand-hover: #14532d;   /* Verde ainda mais escuro para hover */
+      --brand-accent: #dcfce7;  /* Verde claro suave para destaques */
+      --alert-bg: #fef2f2;
+      --alert-border: #ef4444;
+      --alert-text: #991b1b;
+      --success-bg: #f0fdf4;
+      --success-border: #22c55e;
+      --success-text: #166534;
+      --border-color: #cbd5e1;
+      --focus-ring: #15803d;
+      --font-size-base: 20px; /* Tamanho base aumentado para acessibilidade */
+    }
+
+    /* Modificador de Alto Contraste via CSS pura (input:checked) */
+    body:has(#contrast-toggle:checked) {
+      --bg-primary: #000000;
+      --bg-card: #121212;
+      --text-main: #ffffff;
+      --text-muted: #f1f5f9;
+      --brand-primary: #00ff66; /* Verde néon vibrante sobre fundo preto */
+      --brand-hover: #00cc52;
+      --brand-accent: #003311;
+      --alert-bg: #330000;
+      --alert-border: #ff4d4d;
+      --alert-text: #ffffff;
+      --success-bg: #003300;
+      --success-border: #00ff00;
+      --success-text: #ffffff;
+      --border-color: #ffffff;
+      --focus-ring: #00ff66;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      padding-bottom: 60px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Acessibilidade de foco para navegação por teclado */
+    :focus-visible {
+      outline: 4px solid var(--focus-ring);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================
+       CABEÇALHO E ACESSIBILIDADE
+       ========================================================== */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 4px solid var(--brand-primary);
+      padding: 20px 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+    }
+
+    /* Botão de Alto Contraste */
+    .accessibility-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--brand-primary);
+      color: var(--bg-card);
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      user-select: none;
+    }
+
+    body:has(#contrast-toggle:checked) .toggle-label {
+      color: #000000;
+    }
+
+    .toggle-label:hover {
+      opacity: 0.9;
+    }
+
+    /* ==========================================================
+       CONTEÚDO PRINCIPAL E CONTAINER
+       ========================================================== */
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Cartão de Boas-Vindas */
+    .welcome-card {
+      background-color: var(--brand-accent);
+      border: 2px solid var(--brand-primary);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .welcome-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    /* Secções */
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    /* ==========================================================
+       DICAS DE SEGURANÇA (ACORDEÃO COM DETAILS/SUMMARY)
+       ========================================================== */
+    .tips-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    details.tip-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    details.tip-card[open] {
+      border-color: var(--brand-primary);
+    }
+
+    summary.tip-header {
+      padding: 20px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    summary.tip-header::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.tip-header::after {
+      content: "➕";
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    details[open] summary.tip-header::after {
+      content: "➖";
+    }
+
+    summary.tip-header:hover {
+      background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .tip-title-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tip-icon {
+      font-size: 1.8rem;
+    }
+
+    .tip-body {
+      padding: 20px;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .tip-body p {
+      margin-bottom: 12px;
+    }
+
+    .tip-body ul {
+      margin-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .tip-body li {
+      margin-bottom: 8px;
+    }
+
+    /* Caixas de Alerta Dentro das Dicas */
+    .alert-box {
+      background-color: var(--alert-bg);
+      border-left: 6px solid var(--alert-border);
+      color: var(--alert-text);
+      padding: 16px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================
+       CHECKLIST PRÁTICO (INTERATIVO COM CHECKBOXES)
+       ========================================================== */
+    .checklist-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Checkbox Acessível Grande */
+    .custom-checkbox {
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      accent-color: var(--brand-primary);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .checklist-label {
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* ==========================================================
+       O QUE FAZER EM EMERGÊNCIAS (GUIA RÁPIDO)
+       ========================================================== */
+    .emergency-section {
+      background-color: var(--alert-bg);
+      border: 3px solid var(--alert-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .emergency-title {
+      color: var(--alert-text);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emergency-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-card {
+      background-color: var(--bg-card);
+      padding: 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-number {
+      background-color: var(--alert-border);
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    /* ==========================================================
+       RODAPÉ
+       ========================================================== */
+    footer {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 20px 16px;
+      text-align: center;
+      border-top: 2px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Estilos para impressão */
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 14pt;
+      }
+      .accessibility-controls, header {
+        display: none;
+      }
+      details.tip-card {
+        border: 1px solid #000;
+        margin-bottom: 10px;
+      }
+      details.tip-card[open] summary, summary.tip-header {
+        font-weight: bold;
+      }
+      details.tip-card .tip-body {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Input escondido para controlar o modo de alto contraste via CSS puro -->
+  <input type="checkbox" id="contrast-toggle" class="sr-only" aria-label="Alternar modo de alto contraste">
+
+  <!-- CABEÇALHO -->
+  <header role="banner">
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">🛡️</span>
+        <h1>Guia de Segurança Digital</h1>
+      </div>
+      <div class="accessibility-controls">
+        <label for="contrast-toggle" class="toggle-label">
+          <span aria-hidden="true">👁️</span>
+          Alto Contraste
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="main-content" role="main">
+
+    <!-- CARTÃO DE BOAS-VINDAS -->
+    <section class="welcome-card" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">Olá! Seja muito bem-vindo(a).</h2>
+      <p>Este aplicativo foi criado para ajudar a navegar na Internet e a usar o telemóvel com tranquilidade e segurança. Clique nas dicas abaixo para ler os conselhos simples de proteção.</p>
+    </section>
+
+    <!-- SECÇÃO DE DICAS (EXPANDÍVEIS) -->
+    <section aria-labelledby="tips-section-title">
+      <h2 id="tips-section-title" class="section-title">
+        <span aria-hidden="true">💡</span>
+        Dicas Importantes de Segurança
+      </h2>
+
+      <div class="tips-grid">
+
+        <!-- DICA 1: WHATSAPP -->
+        <details class="tip-card">
+          <summary class="tip-header">
+            <div class="tip-title-content">
+              <span class="tip-icon" aria-hidden="true">💬</span>
+              <span>1. Cuidados no WhatsApp</span>
+            </div>
+          </summary>
+          <div class="tip-body">
+            <p>O WhatsApp é ótimo para falar com a família, mas exige atenção com pedidos de dinheiro.</p>
+            <ul>
+              <li><strong>Fotos conhecidas:</strong> Se um filho ou neto enviar mensagem de um número novo a pedir dinheiro, <strong>NUNCA envie imediatamente</strong>.</li>
+              <li><strong>Ligue para confirmar:</strong> Faça uma chamada normal para o número antigo da pessoa para confirmar se é ela mesma.</li>
+              <li><strong>Código por SMS:</strong> Nunca partilhe com ninguém o código de 6 dígitos que chegar por SMS ao seu telemóvel.</li>
+            </ul>
+            <div class="alert-box">
+              ⚠️ <strong>Lembre-se:</strong> Bancos e familiares raramente pedem dinheiro urgente por mensagem sem avisar antes pessoalmente.
+            </div>
+          </div>
+        </details>
+
+        <!-- DICA 2: SENHAS -->
+        <details class="tip-card">
+          <summary class="tip-header">
+            <div class="tip-title-content">
+              <span class="tip-icon" aria-hidden="true">🔑</span>
+              <span>2. Criar Palavras-passe Seguras</span>
+            </div>
+          </summary>
+          <div class="tip-body">
+            <p>A sua palavra-passe é como a chave da sua casa. Precisa de ser forte!</p>
+            <ul>
+              <li><strong>Evite dados óbvios:</strong> Não use a sua data de nascimento, nome de netos ou números em sequência como "123456".</li>
+              <li><strong>Use frases simples:</strong> Uma boa dica é juntar palavras de que goste. Exemplo: <i>CafeComLeite2024!</i></li>
+              <li><strong>Guarde com segurança:</strong> Se precisar de anotar a palavra-passe num caderno, guarde-o num local seguro em sua casa e não o mostre a estranhos.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- DICA 3: LINKS E MENSAGENS -->
+        <details class="tip-card">
+          <summary class="tip-header">
+            <div class="tip-title-content">
+              <span class="tip-icon" aria-hidden="true">🔗</span>
+              <span>3. Cuidado com Links e Prémios</span>
+            </div>
+          </summary>
+          <div class="tip-body">
+            <p>Mensagens a prometer prémios, dinheiro fácil ou cancelamento de conta são geralmente falsas.</p>
+            <ul>
+              <li><strong>Não clique em links estranhos:</strong> Links são os textos azuis sublinhados. Só clique se souber exatamente quem lhos enviou.</li>
+              <li><strong>Falsas promoções:</strong> Se receber mensagens a dizer "Ganhou um prémio, clique aqui", elimine a mensagem.</li>
+              <li><strong>Bancos não pedem códigos:</strong> Nenhum banco liga a pedir a sua palavra-passe ou envia links para "atualizar a aplicação".</li>
+            </ul>
+            <div class="alert-box">
+              🚫 <strong>Atenção:</strong> Em caso de dúvida, peça ajuda a uma pessoa da sua inteira confiança antes de clicar.
+            </div>
+          </div>
+        </details>
+
+        <!-- DICA 4: LIGAÇÕES SUSPEITAS -->
+        <details class="tip-card">
+          <summary class="tip-header">
+            <div class="tip-title-content">
+              <span class="tip-icon" aria-hidden="true">📞</span>
+              <span>4. Chamadas de Falsos Bancos</span>
+            </div>
+          </summary>
+          <div class="tip-body">
+            <p>Existem burlões que ligam a fingir ser do banco a dizer que foi feita uma compra suspeita no seu cartão.</p>
+            <ul>
+              <li><strong>O que fazer:</strong> Mantenha a calma e <strong>desligue a chamada imediatamente</strong>.</li>
+              <li><strong>Não entregue cartões:</strong> Os bancos nunca enviam funcionários a sua casa para recolher cartões bancários.</li>
+              <li><strong>Ligue você mesmo:</strong> Pegue no seu cartão bancário, verifique o número de contacto no verso e ligue do seu telemóvel para confirmar.</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- CHECKLIST DE SEGURANÇA -->
+    <section class="checklist-card" aria-labelledby="checklist-title">
+      <h2 id="checklist-title" class="section-title">
+        <span aria-hidden="true">✅</span>
+        Lista de Verificação Diária
+      </h2>
+      <p style="margin-bottom: 16px;">Assinale as caixas abaixo para praticar os seus hábitos de segurança:</p>
+
+      <div class="checklist-item">
+        <input type="checkbox" id="check1" class="custom-checkbox">
+        <label for="check1" class="checklist-label">
+          Se me pedirem dinheiro por mensagem, vou ligar para a pessoa antes de transferir.
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox" id="check2" class="custom-checkbox">
+        <label for="check2" class="checklist-label">
+          Nunca partilho códigos de 6 dígitos que chegam ao meu telemóvel por SMS.
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox" id="check3" class="custom-checkbox">
+        <label for="check3" class="checklist-label">
+          A minha palavra-passe do banco não é a minha data de nascimento nem números fáceis como "1234".
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox" id="check4" class="custom-checkbox">
+        <label for="check4" class="checklist-label">
+          Se o banco me ligar a pedir palavras-passe ou a enviar alguém para recolher o meu cartão, vou desligar a chamada.
+        </label>
+      </div>
+    </section>
+
+    <!-- GUIA DE EMERGÊNCIA (O QUE FAZER SE FOR VÍTIMA DE BURLA) -->
+    <section class="emergency-section" aria-labelledby="emergency-title-id">
+      <h2 id="emergency-title-id" class="emergency-title">
+        <span aria-hidden="true">🆘</span>
+        Foi vítima de uma burla ou tem dúvidas?
+      </h2>
+      <p style="margin-bottom: 20px;">Não se sinta envergonhado(a)! Qualquer pessoa pode ser vítima. Siga estes 3 passos rápidos:</p>
+
+      <div class="emergency-steps">
+        <div class="step-card">
+          <div class="step-number" aria-hidden="true">1</div>
+          <div>
+            <strong>Ligue para o seu Banco:</strong><br>
+            Peça para bloquear a transação ou o seu cartão imediatamente.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number" aria-hidden="true">2</div>
+          <div>
+            <strong>Avise um Familiar:</strong><br>
+            Conte a um filho, neto ou amigo de confiança para que o(a) possa ajudar.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number" aria-hidden="true">3</div>
+          <div>
+            <strong>Apresente uma Queixa:</strong><br>
+            Contacte a polícia ou peça ajuda a um familiar para participar a ocorrência.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer role="contentinfo">
+    <p>Guia de Segurança Digital para a Terceira Idade • Criado para a sua proteção.</p>
+    <p style="margin-top: 8px; font-size: 0.85rem;">Dica: Pode imprimir esta página pressionando as teclas <strong>Ctrl + P</strong> no seu computador.</p>
+  </footer>
+
+</body>
+</html>
